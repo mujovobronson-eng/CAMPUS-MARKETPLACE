@@ -1,16 +1,24 @@
 const express = require('express');
-const app = express();
-const PORT = 5000;
+const { port } = require('./config/env');
+const healthRoutes = require('./routes/health.routes');
 
-//Middleware: lets the server read json data from the request body
+const app = express();
+
+// Middleware to parse JSON requests
 app.use(express.json());
 
-//A route to check if the server is running (when someone sends GET request to /api/health)
-app.get('/api/health', (req, res) => {
-    res.json({ status: 'ok', app: 'CampusConnect API' });
+// Define a simple route to check if the server is running
+app.get('/',(req, res) =>{
+    res.send('CampusConnect API is running');
 });
 
-    //start the server and listen on the specified port
-    app.listen(PORT, () => {
-        console.log('Server running on http://localhost:${PORT}');
-    });
+// Use the health routes
+app.use('/api', healthRoutes);
+
+// Start the server
+app.listen(port, ()=> {
+    console.log('Server running on hettp://localhost:5000');
+});
+
+
+
