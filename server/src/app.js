@@ -1,6 +1,7 @@
 const express = require('express');
 const { port } = require('./config/env');
 const healthRoutes = require('./routes/health.routes');
+const universitiesRoutes = require('./routes/universities.routes');
 
 const app = express();
 
@@ -14,6 +15,7 @@ app.get('/',(req, res) =>{
 
 // Use the health routes
 app.use('/api', healthRoutes);
+app.use('/api/universities', universitiesRoutes);
 
 // Start the server
 app.listen(port, ()=> {
